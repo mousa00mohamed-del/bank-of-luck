@@ -1,0 +1,12 @@
+بنك الحظ — مصادر الأصوات
+كل ملف تسجيل حقيقي، مقصوص على أقوى ثانية، مستوى موحّد (RMS حوالي -16 dB، القمة تحت 0 dB).
+
+laugh.mp3   — Mixkit "Human male casual laugh"      — Mixkit Free License — https://mixkit.co/free-sound-effects/laugh/
+cry.mp3     — Mixkit "Lost kid sobbing"             — Mixkit Free License — https://mixkit.co/free-sound-effects/crying/
+angry.mp3   — Mixkit "Falling male scream"          — Mixkit Free License — https://mixkit.co/free-sound-effects/scream/
+donkey.mp3  — Mixkit "Sad donkey crying"            — Mixkit Free License — https://mixkit.co/free-sound-effects/donkey/
+tongue.mp3  — Mixkit "Human mouth fast blow"        — Mixkit Free License — https://mixkit.co/free-sound-effects/mouth/
+wait.mp3    — Mixkit "Tick tock clock timer"        — Mixkit Free License — https://mixkit.co/free-sound-effects/clock/
+move.mp3    — OpenGameArt "2 dice roll (29 throws)" — CC0 1.0 — https://opengameart.org/content/2-dice-roll-29-throws
+
+Mixkit Free License: مجاني للاستخدام الشخصي والتجاري، مفيش نسبة مطلوبة.

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7A1010">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بنك الحظ">
+<title>بنك الحظ — موسى ودعاء</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap">
+<link rel="stylesheet" href="fonts.v57.css">
+<link rel="stylesheet" href="style.v57.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="lobby" class="screen">
+    <div class="lobby-card">
+      <div class="logo">
+        <div class="logo-icon">£E</div>
+        <h1>بنك الحظ</h1>
+        <p class="sub">اشتري وابني · المدن العربية</p>
+      </div>
+
+      <label class="field">
+        <span>اسمك</span>
+        <input id="nameInput" type="text" maxlength="14" placeholder="اكتب اسمك" autocomplete="off">
+      </label>
+
+      <div class="field">
+        <span>بتلعب كإيه؟</span>
+        <div class="seg" id="genderSeg">
+          <button type="button" class="seg-btn on" data-g="m">ولد</button>
+          <button type="button" class="seg-btn" data-g="f">بنت</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">حد الخسارة<button type="button" id="debtInfo" class="info-btn" aria-label="شرح حد الخسارة">i</button></span>
+        <p class="hint hidden" id="debtHint">اللاعب يخسر أول ما مديونيته توصل للرقم ده</p>
+        <div class="seg debt-seg" id="debtSeg">
+          <button type="button" class="seg-btn" data-d="500"><span dir="ltr">−500</span></button>
+          <button type="button" class="seg-btn on" data-d="1000"><span dir="ltr">−1000</span></button>
+          <button type="button" class="seg-btn" data-d="1500"><span dir="ltr">−1500</span></button>
+          <button type="button" class="seg-btn" data-d="2000"><span dir="ltr">−2000</span></button>
+        </div>
+      </div>
+
+      <button id="createBtn" class="btn primary">اعمل غرفة جديدة</button>
+
+      <div class="divider"><span>أو</span></div>
+
+      <label class="field">
+        <span>كود الغرفة</span>
+        <input id="codeInput" type="text" maxlength="5" placeholder="ABCD1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" dir="ltr" inputmode="text">
+      </label>
+      <button id="joinBtn" class="btn">ادخل بالكود</button>
+
+      <p id="lobbyMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <section id="room" class="screen hidden">
+    <header class="topbar">
+      <div class="toprow">
+        <div class="room-code" id="roomCode">----</div>
+        <button id="shareBtn" class="icon-btn" title="ابعت اللينك">ابعت اللينك</button>
+        <button id="tradeBtn" class="icon-btn trade-btn" title="تبادل">⇄ تبادل</button>
+        <button id="pauseBtn" class="icon-btn pause-btn" title="وقّف اللعبة">⏸ وقف</button>
+      </div>
+      <div class="players" id="playersBar"></div>
+      <div class="quickbar" id="quickbar">
+        <button id="reactBtn" class="react-fab" type="button" aria-label="تفاعلات">
+          <img src="icons/react-laugh.webp" alt="">
+        </button>
+        <div id="reactPanel" class="react-panel hidden">
+          <button class="react-pick" type="button" data-e="wait"><img src="icons/react-wait.webp" alt="استنى"></button>
+          <button class="react-pick" type="button" data-e="move"><img src="icons/react-move.webp" alt="حركة"></button>
+          <button class="react-pick" type="button" data-e="donkey"><img src="icons/react-donkey.webp" alt="حمار"></button>
+          <button class="react-pick" type="button" data-e="laugh"><img src="icons/react-laugh.webp" alt="ضحك"></button>
+          <button class="react-pick" type="button" data-e="tongue"><img src="icons/react-tongue.webp" alt="لسان"></button>
+          <button class="react-pick" type="button" data-e="cry"><img src="icons/react-cry.webp" alt="عياط"></button>
+          <button class="react-pick" type="button" data-e="angry"><img src="icons/react-angry.webp" alt="غضب"></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span id="debtChip" class="mini-chip">حد الخسارة <span dir="ltr">−1000</span></span>
+        <button id="notifyBtn" class="mini-btn" type="button">إشعارات الدور</button>
+      </div>
+    </header>
+
+    <div id="boardWrap">
+      <div id="board"></div>
+      <div id="reactLayer" class="react-layer"></div>
+    </div>
+
+    <div id="cardBanner" class="card-banner hidden"></div>
+
+    <div id="controls" class="controls"></div>
+
+    <div id="holdings" class="holdings">
+      <button id="holdToggle" class="hold-toggle" type="button">
+        <span>عقاراتي <b id="holdCount">0</b></span><span class="caret">▾</span>
+      </button>
+      <div id="holdList" class="hold-list"></div>
+    </div>
+
+    <div id="log" class="log"></div>
+  </section>
+
+</div>
+
+<div id="cardOverlay" class="card-overlay hidden">
+  <div class="card-face" id="cardFace">
+    <div class="card-head"><span id="cardDeck">حظك</span></div>
+    <div class="card-body">
+      <div class="card-text" id="cardText"></div>
+      <div class="card-effect" id="cardEffect"></div>
+    </div>
+    <button class="card-ok" id="cardOk">تمام</button>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-box"><div id="modalBody"></div><button id="modalClose" class="btn small">إقفل</button></div></div>
+<div id="holdChip" class="holdchip hidden">الوقت واقف</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="cards.v57.js"></script>
+<script src="board.v57.js"></script>
+<script src="engine.v57.js"></script>
+<script src="net.v57.js"></script>
+<script>window.addEventListener("error",e=>{window.__err=(window.__err||"")+e.message+" @ "+e.filename+":"+e.lineno+" | "});window.addEventListener("unhandledrejection",e=>{window.__err=(window.__err||"")+"REJ:"+(e.reason&&e.reason.message)});</script>
+<script src="ui.v57.js"></script>
+<button id="installBtn" class="install-btn hidden" type="button">ثبّت التطبيق</button>
+<script>
+(function () {
+  var btn = document.getElementById('installBtn');
+  var promptEvent = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    promptEvent = e;
+    btn.classList.remove('hidden');
+    window.__installable = true;
+  });
+  btn.addEventListener('click', function () {
+    if (!promptEvent) return;
+    promptEvent.prompt();
+    promptEvent.userChoice.then(function () { promptEvent = null; btn.classList.add('hidden'); });
+  });
+  window.addEventListener('appinstalled', function () {
+    btn.classList.add('hidden');
+    window.__installed = true;
+  });
+  // لو فيه نسخة أحدث على السيرفر من اللي شغالة دلوقتي: شريط صغير يقول كده وبيحدّث اللعبة
+  var pageVer = (function () {
+    var t = document.querySelector('script[src*="ui.js"]');
+    var m = t && t.getAttribute('src').match(/\.v(\d+)\.js/);
+    return m ? ('v' + m[1]) : null;
+  })();
+  function showUpdate() {
+    if (!pageVer || document.getElementById('updBar')) return;
+    var b = document.createElement('button');
+    b.id = 'updBar'; b.className = 'upd-bar'; b.type = 'button';
+    b.textContent = 'فيه تحديث · اضغط هنا لتحديث اللعبة';
+    b.onclick = function () {
+      b.textContent = 'بنحدّث...';
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { try { r.unregister(); } catch (e) {} }); });
+        }
+      } catch (e) {}
+      try { if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (e) {}
+      setTimeout(function () { location.reload(); }, 500);
+    };
+    document.body.appendChild(b);
+  }
+  window.__showUpdate = showUpdate;
+  function checkVer() {
+    if (!pageVer) return;
+    fetch('sw.js?chk=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var m = t.match(/bank-elhaz-v(\d+)/);
+        if (m && ('v' + m[1]) !== pageVer) showUpdate();
+      }).catch(function () {});
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.v57.js').then(function () { window.__sw = true; checkVer(); }).catch(function () { window.__sw = false; });
+    });
+  } else {
+    window.addEventListener('load', checkVer);
+  }
+})();
+</script>
+</body>
+</html>
